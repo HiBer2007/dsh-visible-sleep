@@ -1,0 +1,12 @@
+# Dependencies created by an install, never committed for a linked local bundle.
+node_modules/
+pnpm-lock.yaml
+
+# Local artefacts, logs, and editor leftovers.
+*.log
+*.bak
+*.bak-*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

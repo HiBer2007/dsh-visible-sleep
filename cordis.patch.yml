@@ -1,0 +1,7 @@
+# visible-sleep: one Host row. The Client half rides in the same package
+# (`./client`), so this row owns the tool, the `/wake` command, and the
+# `visibleSleep` session projection the card reads.
+- insert:
+    - id: visible-sleep
+      name: '@local/dsh-visible-sleep'
+      config: {}

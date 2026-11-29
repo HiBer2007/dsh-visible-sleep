@@ -1,0 +1,51 @@
+{
+  "name": "@local/dsh-visible-sleep",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Adds a `sleep` tool that waits between a minimum and a maximum bound and shows a live progress card above the composer.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/HiBer2007/dsh-visible-sleep.git"
+  },
+  "homepage": "https://github.com/HiBer2007/dsh-visible-sleep#readme",
+  "bugs": {
+    "url": "https://github.com/HiBer2007/dsh-visible-sleep/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "sleep",
+    "wait",
+    "progress-card",
+    "windows"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Visible sleep">
+  <defs>
+    <mask id="vs-moon-cut">
+      <rect width="36" height="36" fill="#000"/>
+      <circle cx="17" cy="18" r="8.6" fill="#fff"/>
+      <circle cx="21.2" cy="14.1" r="7.3" fill="#000"/>
+    </mask>
+  </defs>
+  <circle cx="18" cy="18" r="14" fill="none" stroke="#2f5f8f" stroke-width="2.2" opacity="0.28"/>
+  <circle cx="18" cy="18" r="14" fill="none" stroke="#5aa9f8" stroke-width="2.2" stroke-linecap="round"
+          stroke-dasharray="65.97 21.99" transform="rotate(-90 18 18)"/>
+  <circle cx="17" cy="18" r="8.6" fill="#2f5f8f" mask="url(#vs-moon-cut)"/>
+</svg>

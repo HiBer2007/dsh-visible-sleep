@@ -1,0 +1,4 @@
+# Keep one line-ending contract for every checkout: the repository stores LF,
+# and a Windows working copy also keeps LF here so plugin sources stay byte
+# identical to what the running Harness reads.
+* text=auto eol=lf

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Visible sleep",
+    "description": "Gives the model a visible sleep tool instead of a shell Start-Sleep: a sleep call waits between a minimum and a maximum bound, ends early when its wake-condition group (or / and) is met, and shows a progress card above the composer. The card shows the elapsed share, the remaining time, the minimum, the maximum, the wake conditions, and the model's own note. The person can always call it back: the Wake button on the card and /wake always end the wait, and by default a message does too (allow_interrupt: false turns off only the message path). Subagent sleeps are visible as well: a Sleep panel in the right sidebar lists every model sleeping in the current session tree (root plus subagents) with progress, remaining time, conditions, and a Wake button, and a moon button with a live count in the session header opens it. Condition kinds: input (any new input), user (a person message), agent (another agent's message), job (a background job of this session ends, optionally one exact id), subagent (a subagent ends, optionally one name or session id). Known limits: the card is folded from the tool/call event of the session log and disappears with the call; the panel counts the current session tree (up to eight levels); only sessions with this plugin installed have the tool."
+  }
+}
