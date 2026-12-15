@@ -727,15 +727,29 @@ export function apply(ctx) {
     },
   }), 'visible-sleep: /wake command')
 
-  ctx.effect(() => projections.register({
-    key: PROJECTION_KEY,
-    stateVersion: PROJECTION_VERSION,
-    stateSchema,
-    init: () => ({ actives: [] }),
-    apply: applyEvent,
-    wire: {
-      viewSchema: stateSchema,
-      view: state => state,
-    },
-  }), 'visible-sleep: projection')
+  ctx.effect(() => {
+    const registration = projections.register({
+      key: PROJECTION_KEY,
+      stateVersion: PROJECTION_VERSION,
+      stateSchema,
+      init: () => ({ actives: [] }),
+      apply: applyEvent,
+      wire: {
+        viewSchema: stateSchema,
+        view: state => state,
+      },
+    })
+    // 0.3 returns an awaitable registration; awaiting only observes readiness.
+    void Promise.resolve(registration).catch((error) => {
+      ctx.logger?.warn?.(`visible-sleep: projection registration failed: ${String(error)}`)
+    })
+    return () => {
+      try {
+        const disposed = typeof registration === 'function'
+          ? registration()
+          : registration?.dispose?.()
+        void Promise.resolve(disposed).catch(() => {})
+      } catch {}
+    }
+  }, 'visible-sleep: projection')
 }

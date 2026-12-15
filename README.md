@@ -1,5 +1,8 @@
 # 可见睡眠（@local/dsh-visible-sleep）
 
+> **DSH 0.3.0-rc.2**：投影注册改为等待 `ctx.sessionProjections.register()` 的
+> awaitable 返回值；其余睡眠/唤醒行为不变。
+
 给模型一个**可显示的睡眠工具**，代替在命令行里跑 `Start-Sleep` / `sleep`：
 
 - 模型调用工具 `sleep`，按**最短时间 / 最长时间**等待；
